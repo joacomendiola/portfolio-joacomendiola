@@ -47,7 +47,8 @@ export function ProjectsCarousel() {
   const next = () => setActive((i) => (i + 1) % slides.length)
 
   const getSlot = (index: number) => {
-    const rel = (index - active + slides.length) % slides.length
+    const total = slides.length
+    const rel = (index - active + total) % total
     if (rel === 0) return 'center'
     if (rel === 1) return 'right'
     return 'left'
@@ -93,7 +94,7 @@ export function ProjectsCarousel() {
         </div>
       </div>
 
-      <div className="relative mx-auto max-w-[860px] px-2 sm:px-8">
+      <div className="relative mx-auto max-w-[860px] px-1 sm:px-8">
         <button
           type="button"
           onClick={prev}
@@ -111,12 +112,18 @@ export function ProjectsCarousel() {
           <ArrowRightIcon />
         </button>
 
-        <div className="flex items-center justify-center overflow-visible py-4">
+        <div className="relative mx-auto max-w-[760px] overflow-hidden px-4 py-3 sm:px-10 sm:py-4">
+          <div className="pointer-events-none invisible mx-auto w-[64%] max-w-[340px] sm:w-[46%]">
+            <div className="aspect-[16/10]" />
+            <div className="px-3 py-2.5 sm:px-4">
+              <span className="block text-[13px]">.</span>
+            </div>
+          </div>
+
           {slides.map((slide, index) => {
             const slot = getSlot(index)
             const isActive = slot === 'center'
             const isLeft = slot === 'left'
-            const isRight = slot === 'right'
 
             return (
               <button
@@ -125,12 +132,12 @@ export function ProjectsCarousel() {
                 onClick={() => handleCardClick(index)}
                 aria-label={isActive ? `Abrir ${slide.name}` : `Ver ${slide.name}`}
                 className={[
-                  'group relative w-[42%] min-w-[150px] max-w-[340px] shrink-0 rounded-2xl border bg-white text-left transition-all duration-500 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-electric',
+                  'group absolute left-1/2 top-1/2 w-[64%] max-w-[340px] -translate-y-1/2 rounded-2xl border bg-white text-left transition-all duration-500 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-electric sm:w-[46%]',
                   isActive
-                    ? 'z-20 scale-100 border-electric/25 opacity-100 shadow-[0_18px_40px_rgba(20,30,48,0.16)]'
-                    : 'z-10 scale-[0.8] border-ink/10 opacity-60 blur-[2px] shadow-[0_8px_20px_rgba(20,30,48,0.08)] hover:opacity-75',
-                  isLeft ? '-mr-[8%] sm:-mr-[6%]' : '',
-                  isRight ? '-ml-[8%] sm:-ml-[6%]' : '',
+                    ? 'z-20 -translate-x-1/2 scale-100 border-electric/25 opacity-100 shadow-[0_18px_40px_rgba(20,30,48,0.16)]'
+                    : isLeft
+                      ? 'z-10 -translate-x-[90%] scale-[0.74] border-ink/10 opacity-60 blur-[2px] shadow-[0_8px_20px_rgba(20,30,48,0.08)] hover:opacity-75 sm:-translate-x-[102%] sm:scale-[0.8]'
+                      : 'z-10 -translate-x-[10%] scale-[0.74] border-ink/10 opacity-60 blur-[2px] shadow-[0_8px_20px_rgba(20,30,48,0.08)] hover:opacity-75 sm:translate-x-[2%] sm:scale-[0.8]',
                 ].join(' ')}
               >
                 <div className="aspect-[16/10] overflow-hidden rounded-t-2xl bg-[#e9edf5]">

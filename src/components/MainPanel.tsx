@@ -41,13 +41,6 @@ export function MainPanel() {
         </div>
 
         <div className="relative">
-          <div className="mb-7 flex items-center justify-between">
-            <span className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.2em] text-white/60 uppercase">
-              <span className="h-px w-4 bg-white/45" />
-              01 / Info
-            </span>
-          </div>
-
           <div className="mb-8">
             <SectionTitle>Proyectos destacados</SectionTitle>
             <div className="space-y-5">
