@@ -21,9 +21,9 @@ export const projects = [
   },
   {
     period: '2026',
-    title: 'MENORCOST',
+    title: 'ATOMPARFUM',
     description:
-      'Plataforma para comparar costos y optimizar compras con una interfaz simple y directa.',
+      'Landing de e-commerce para fragancias, con cat?logo visual y enfoque en conversi?n.',
   },
 ]
 
