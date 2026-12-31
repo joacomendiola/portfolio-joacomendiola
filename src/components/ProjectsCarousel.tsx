@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 
 type ProjectSlide = {
   name: string
@@ -42,9 +42,30 @@ function ArrowRightIcon() {
 
 export function ProjectsCarousel() {
   const [active, setActive] = useState(1)
+  const touchStartX = useRef<number | null>(null)
+  const touchDeltaX = useRef(0)
 
   const prev = () => setActive((i) => (i - 1 + slides.length) % slides.length)
   const next = () => setActive((i) => (i + 1) % slides.length)
+
+  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    touchStartX.current = e.touches[0].clientX
+    touchDeltaX.current = 0
+  }
+
+  const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (touchStartX.current === null) return
+    touchDeltaX.current = e.touches[0].clientX - touchStartX.current
+  }
+
+  const handleTouchEnd = () => {
+    const delta = touchDeltaX.current
+    touchStartX.current = null
+    touchDeltaX.current = 0
+    if (Math.abs(delta) < 40) return
+    if (delta < 0) next()
+    else prev()
+  }
 
   const getSlot = (index: number) => {
     const total = slides.length
@@ -112,7 +133,12 @@ export function ProjectsCarousel() {
           <ArrowRightIcon />
         </button>
 
-        <div className="relative mx-auto max-w-[760px] overflow-hidden px-4 py-3 sm:px-10 sm:py-4">
+        <div
+          className="relative mx-auto max-w-[760px] overflow-hidden px-4 py-3 touch-pan-y select-none sm:px-10 sm:py-4"
+          onTouchStart={handleTouchStart}
+          onTouchMove={handleTouchMove}
+          onTouchEnd={handleTouchEnd}
+        >
           <div className="pointer-events-none invisible mx-auto w-[64%] max-w-[340px] sm:w-[46%]">
             <div className="aspect-[16/10]" />
             <div className="px-3 py-2.5 sm:px-4">
@@ -146,6 +172,7 @@ export function ProjectsCarousel() {
                     alt={`Captura del proyecto ${slide.name}`}
                     className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
                     loading="lazy"
+                    draggable={false}
                   />
                 </div>
                 <div className="flex items-center justify-between gap-3 rounded-b-2xl px-3 py-2.5 sm:px-4">
