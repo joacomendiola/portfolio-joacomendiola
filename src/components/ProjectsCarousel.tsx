@@ -18,9 +18,9 @@ const slides: ProjectSlide[] = [
     url: 'https://wavesclothes.pages.dev/',
   },
   {
-    name: 'MENORCOST',
-    image: '/menorcost.png',
-    url: '[TU_URL_MENORCOST]',
+    name: 'ATOMPARFUM',
+    image: '/atomparfumPORTFOLIO.jpeg',
+    url: 'https://atomparfum.pages.dev',
   },
 ]
 
