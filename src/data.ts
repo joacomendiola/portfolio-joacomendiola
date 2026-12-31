@@ -35,7 +35,7 @@ export const education = [
   },
   {
     period: '2024 — 2026',
-    degree: 'Tecnico Analista Universitarioen Sistemas',
+    degree: 'T?cnico Analista Universitario en Sistemas',
     place: 'Universidad Nacional de Tierra del Fuego',
   },
 ]
