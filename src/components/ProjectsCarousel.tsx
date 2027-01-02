@@ -191,7 +191,7 @@ export function ProjectsCarousel() {
                     ].join(' ')}
                     aria-hidden="true"
                   >
-                    {isActive ? '↗' : '0' + (index + 1)}
+                    {isActive ? '?' : '0' + (index + 1)}
                   </span>
                 </div>
               </button>
@@ -199,7 +199,7 @@ export function ProjectsCarousel() {
           })}
         </div>
 
-        <div className="mt-2 flex items-center justify-center gap-2" aria-label="Posición del carrusel">
+        <div className="mt-2 flex items-center justify-center gap-2" aria-label="Posici?n del carrusel">
           {slides.map((slide, index) => (
             <button
               key={slide.name}

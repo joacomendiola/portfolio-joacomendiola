@@ -1,8 +1,8 @@
 export const profile = {
-  name: 'Joaqu?n Mendiola',
+  name: 'Joaquín Mendiola',
   role: 'Full-Stack Developer',
   tagline:
-    'Desarrollo productos web de punta a punta, combinando interfaces claras con backends s?lidos. Me gusta cuidar el detalle, el rendimiento y que cada proyecto tenga una excelente experiencia de usuario.',
+    'Desarrollo productos web de punta a punta, combinando interfaces claras con backends sólidos. Me gusta cuidar el detalle, el rendimiento y que cada proyecto tenga una excelente experiencia de usuario.',
   email: 'joaquinmendiola@gmail.com',
   github: 'https://github.com/joacomendiola',
 }
@@ -12,31 +12,31 @@ export const projects = [
     period: '2026',
     title: 'WAVESCLOTHES',
     description:
-      'Tienda online con foco en identidad visual, experiencia mobile y checkout ?gil.',
+      'Tienda online con foco en identidad visual, experiencia mobile y checkout ágil.',
   },
   {
     period: '2026',
     title: 'DAYTONA DROP',
     description:
-      'E-commerce de streetwear con cat?logo din?mico, carrito y gesti?n de pedidos.',
+      'E-commerce de streetwear con catálogo dinámico, carrito y gestión de pedidos.',
   },
   {
     period: '2026',
     title: 'ATOMPARFUM',
     description:
-      'Landing de e-commerce para fragancias, con cat?logo visual y enfoque en conversi?n.',
+      'Landing de e-commerce para fragancias, con catálogo visual y enfoque en conversión.',
   },
 ]
 
 export const education = [
   {
-    period: '2024 ? Actualidad',
+    period: '2024 — Actualidad',
     degree: 'Licenciatura en Sistemas',
     place: 'Universidad Nacional de Tierra del Fuego',
   },
   {
-    period: '2024 ? 2026',
-    degree: 'T?cnico Analista Universitario en Sistemas',
+    period: '2024 — 2026',
+    degree: 'Técnico Analista Universitario en Sistemas',
     place: 'Universidad Nacional de Tierra del Fuego',
   },
 ]
