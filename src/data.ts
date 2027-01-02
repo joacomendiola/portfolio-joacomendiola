@@ -42,12 +42,12 @@ export const education = [
 ]
 
 export const stack = [
-  { name: 'React', abbr: 'Re', color: '#61DAFB' },
-  { name: 'TypeScript', abbr: 'TS', color: '#3178C6' },
-  { name: 'Node.js', abbr: 'No', color: '#7CB701' },
-  { name: 'NestJS', abbr: 'Ne', color: '#E0234E' },
-  { name: 'PostgreSQL', abbr: 'Pg', color: '#6B9FCC' },
-  { name: 'Docker', abbr: 'Dk', color: '#2496ED' },
+  { name: 'React', abbr: 'Re', color: '#61DAFB', icon: '/react-icono.png', iconScale: 'scale-100' },
+  { name: 'TypeScript', abbr: 'TS', color: '#3178C6', icon: '/typescript-icono.png', iconScale: 'scale-[0.82]' },
+  { name: 'Node.js', abbr: 'No', color: '#7CB701', icon: '/node-icono.png', iconScale: 'scale-100' },
+  { name: 'NestJS', abbr: 'Ne', color: '#E0234E', icon: '/nestjs-icono.png', iconScale: 'scale-[1.30]' },
+  { name: 'PostgreSQL', abbr: 'Pg', color: '#6B9FCC', icon: '/postgresql-icono.png', iconScale: 'scale-[0.85]' },
+  { name: 'Docker', abbr: 'Dk', color: '#2496ED', icon: '/docker-icono.png', iconScale: 'scale-[1.30]' },
 ]
 
 export const skills = [

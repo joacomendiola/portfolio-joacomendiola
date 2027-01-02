@@ -86,11 +86,14 @@ export function MainPanel() {
             {stack.map((item) => (
               <div key={item.name} className="group flex flex-col items-center gap-2">
                 <div
-                  className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-[12px] font-extrabold tracking-wide transition-all duration-200 group-hover:-translate-y-0.5 group-hover:border-white/25 group-hover:bg-white/[0.09]"
-                  style={{ color: item.color }}
+                  className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-white/[0.04] transition-all duration-200 group-hover:-translate-y-0.5 group-hover:border-white/25 group-hover:bg-white/[0.09]"
                   title={item.name}
                 >
-                  {item.abbr}
+                  <img
+                    src={item.icon}
+                    alt={item.name}
+                    className={['h-7 w-7 object-contain', item.iconScale].filter(Boolean).join(' ')}
+                  />
                 </div>
                 <span className="text-center text-[10px] font-medium leading-tight text-white/62 transition-colors duration-200 group-hover:text-white/90">
                   {item.name}
